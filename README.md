@@ -71,9 +71,7 @@ Baixar o limiar de 0,5 para 0,3 **não pegou nenhuma fraude a mais** e mais que 
 
 ## 5. O que mudei em relação à Expert
 
-1. Incluí um **`DummyClassifier`** para provar que 99,8% de acurácia não significa nada.
-2. **Padronizei depois de separar** treino e teste, com o `fit` só no treino e em todas as colunas. A Expert padronizou a coluna de valor no DataFrame inteiro.
-3. No **GridSearchCV**, registrei recall, precisão e F1 de cada combinação, e não só o recall. Isso mostrou o custo de escolher só pelo recall.
-4. Fiz uma **varredura de limiares de 0,1 a 0,9**, com o número de fraudes pegas e de alarmes falsos, em vez de testar só 0,3.
-5. No SHAP, usei **todas as fraudes do teste + 2.000 normais** como amostra e converti a saída para probabilidade.
-6. **Não fiz** undersampling e oversampling, que a Expert testou. Tratei o desbalanceamento com `class_weight` e com o ajuste do limiar.
+1. **Padronizei depois de separar** treino e teste, com o `fit` só no treino e em todas as colunas. A Expert padronizou a coluna de valor no DataFrame inteiro.
+2. Fiz uma **varredura de limiares de 0,1 a 0,9**, com o número de fraudes pegas e de alarmes falsos, em vez de testar só 0,3.
+3. No SHAP, usei **todas as fraudes do teste + 2.000 normais** como amostra e converti a saída para probabilidade.
+4. **Não fiz** undersampling e oversampling, que a Expert testou. Tratei o desbalanceamento com `class_weight` e com o ajuste do limiar.
